@@ -1,0 +1,4 @@
+*.asv
+*.mat.bak
+.DS_Store
+Thumbs.db

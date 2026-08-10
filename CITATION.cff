@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this software or the GIST-SFW dataset, please cite the RA-L paper below."
+title: "San Francisco World: Leveraging Structural Regularities of Slope for 3-DoF Visual Compass"
+authors:
+  - family-names: Ham
+    given-names: Jungil
+    affiliation: "Gwangju Institute of Science and Technology (GIST)"
+  - family-names: Kim
+    given-names: Minji
+    affiliation: "Gwangju Institute of Science and Technology (GIST)"
+  - family-names: Kang
+    given-names: Suyoung
+    affiliation: "University of Massachusetts Amherst"
+  - family-names: Joo
+    given-names: Kyungdon
+    affiliation: "Ulsan National Institute of Science and Technology (UNIST)"
+  - family-names: Li
+    given-names: Haoang
+    affiliation: "The Hong Kong University of Science and Technology (Guangzhou)"
+  - family-names: Kim
+    given-names: Pyojin
+    affiliation: "Gwangju Institute of Science and Technology (GIST)"
+license: MIT
+repository-code: "https://github.com/Jungil-Ham/SanFranciscoWorld"
+url: "https://sanfranciscoworld.github.io/"
+preferred-citation:
+  type: article
+  title: "San Francisco World: Leveraging Structural Regularities of Slope for 3-DoF Visual Compass"
+  authors:
+    - family-names: Ham
+      given-names: Jungil
+    - family-names: Kim
+      given-names: Minji
+    - family-names: Kang
+      given-names: Suyoung
+    - family-names: Joo
+      given-names: Kyungdon
+    - family-names: Li
+      given-names: Haoang
+    - family-names: Kim
+      given-names: Pyojin
+  journal: "IEEE Robotics and Automation Letters"
+  volume: 10
+  issue: 1
+  start: 382
+  end: 389
+  year: 2025
+  doi: "10.1109/LRA.2024.3504315"
