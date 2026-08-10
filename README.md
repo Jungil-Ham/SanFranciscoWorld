@@ -19,6 +19,12 @@
 
 ![SFW pipeline](docs/pipeline.png)
 
+> **TL;DR** — Manhattan-world methods assume everything meets at right angles, so they break
+> on staircases and hillside streets. SFW adds four *sloping* directions that share one
+> inclination angle, which is enough to recover absolute camera rotation from **a single line
+> and a single plane** — with no drift and no initialization. Code, and the first RGB-D
+> dataset recorded in such an environment, are released here.
+
 MATLAB implementation of the **San Francisco world (SFW)** model — a structural model
 for environments with slopes (staircases, ramps, hillside streets) that generalizes the
 Manhattan world while staying far more compact than the mixture-of-Manhattan-worlds
@@ -65,9 +71,9 @@ main_script_STSC_SFDetection  % SFW / dominant-direction detection only
 Set `toVisualize = 1` to draw the per-frame state, and `toSave = 1` to dump the estimated
 trajectories. `expCase` at the top of each script selects the sequence.
 
-To reproduce the Manhattan-world comparison figures, see
-[`forDrawingFigures/main_script_ICL_NUIM.m`](forDrawingFigures/main_script_ICL_NUIM.m) and
-[`main_script_TUM_RGBD.m`](forDrawingFigures/main_script_TUM_RGBD.m).
+Rotation error is reported as the geodesic angle between the estimated and ground-truth
+rotation, computed by [`calcRMD.m`](forDrawingFigures/calcRMD.m), which the tracking script
+calls directly — no extra evaluation step is needed.
 
 ## 4. GIST-SFW dataset
 
