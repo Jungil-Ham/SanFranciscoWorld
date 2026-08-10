@@ -58,22 +58,58 @@ methods are limited to.
   vendored under [`addon/`](addon), [`MatlabProgressBar/`](MatlabProgressBar) and
   [`Interval_Stabbing/`](Interval_Stabbing).
 
-## 3. Quick start
+## 3. Quick start — run it on your own data
+
+Put your sequence in the standard **TUM RGB-D** layout and call one function. Nothing
+inside the source tree has to be edited.
+
+```
+your_sequence/
+├── rgb/                  RGB frames (.png)
+├── depth/                16-bit depth frames (.png), registered to rgb
+├── associations.txt      <rgb_ts> rgb/<name>.png <depth_ts> depth/<name>.png
+└── groundtruth.txt       optional: <ts> tx ty tz qx qy qz qw
+```
+
+`associations.txt` is exactly what the official TUM
+[`associate.py`](https://cvg.cit.tum.de/data/datasets/rgbd-dataset/tools) produces:
+
+```bash
+python associate.py rgb.txt depth.txt > associations.txt
+```
+
+Then, in MATLAB:
 
 ```matlab
-% 1. Download a sequence from the table in §4 and unzip it into SFDetection/
-% 2. Run from *inside* SF_core (the scripts use ../ relative paths):
+result = run_sfw_tum('path/to/your_sequence');                       % TUM fr1/fr2 defaults
+result = run_sfw_tum('path/to/your_sequence', ...
+                     'K', [535.4 0 320.1; 0 539.2 247.6; 0 0 1], ... % e.g. TUM fr3
+                     'DepthScale', 5000, 'ImageSize', [480 640]);
+```
+
+`result.R_gc` holds the 3×3×N estimated rotations. If `groundtruth.txt` is present, the
+geodesic rotation error is computed automatically via
+[`calcRMD.m`](forDrawingFigures/calcRMD.m) and returned as `result.rmd` / `result.rmdMean`
+— there is no separate evaluation step. Without ground truth, rotations are reported
+relative to the SFW frame recovered from the first image.
+
+Options: `'K'`, `'DepthScale'`, `'ImageSize'`, `'StartIndex'`, `'NumFrames'`, `'Visualize'`.
+Run `help run_sfw_tum` for the full list.
+
+<details>
+<summary>Original ARKit scripts used for the paper</summary>
+
+The iPhone/ARKit sequences carry a separate depth resolution and a confidence channel, so
+they use their own entry points. Run these from *inside* `SF_core`, and set `datasetPath`
+in `SF_core/utils/setupParams_ARkit.m` first:
+
+```matlab
 cd SF_core
 main_script_STSC_ARkit        % 3-DoF rotation tracking on the GIST-SFW dataset
 main_script_STSC_SFDetection  % SFW / dominant-direction detection only
 ```
 
-Set `toVisualize = 1` to draw the per-frame state, and `toSave = 1` to dump the estimated
-trajectories. `expCase` at the top of each script selects the sequence.
-
-Rotation error is reported as the geodesic angle between the estimated and ground-truth
-rotation, computed by [`calcRMD.m`](forDrawingFigures/calcRMD.m), which the tracking script
-calls directly — no extra evaluation step is needed.
+</details>
 
 ## 4. GIST-SFW dataset
 
